@@ -1,0 +1,43 @@
+############ Identidade
+# 0 = ativo: o proxy conecta no server
+ProxyMode=0
+Server={{SERVER_FQDN}}
+# Deve ser IDÊNTICO ao nome do proxy no frontend
+Hostname=PRX-{{CLIENTE}}
+
+############ Arquivos de sistema
+LogFile=/var/log/zabbix/zabbix_proxy.log
+LogFileSize=10
+PidFile=/run/zabbix/zabbix_proxy.pid
+SocketDir=/run/zabbix
+
+############ Banco local
+DBName=/var/lib/zabbix/zabbix_proxy.db
+
+############ Buffer (novo no 7.0)
+ProxyBufferMode=hybrid
+ProxyMemoryBufferSize=32M
+ProxyOfflineBuffer=72
+
+############ Envio ao server
+DataSenderFrequency=1
+
+############ Coleta
+StartPollers=5
+StartPollersUnreachable=1
+StartPingers=2
+StartTrappers=5
+StartDiscoverers=2
+StartHTTPPollers=1
+Timeout=4
+FpingLocation=/usr/bin/fping
+CacheSize=64M
+HistoryCacheSize=32M
+EnableRemoteCommands=0
+LogRemoteCommands=1
+
+############ Criptografia com o server
+# Em proxy ativo vale TLSConnect (proxy -> server). TLSAccept é ignorado.
+TLSConnect=psk
+TLSPSKIdentity=PSK-PRX-{{CLIENTE}}
+TLSPSKFile=/etc/zabbix/zabbix_proxy.psk

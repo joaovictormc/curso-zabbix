@@ -1,0 +1,55 @@
+filters:
+  and:
+    - file.inFolder("Clientes")
+    - file.hasTag("cliente")
+
+formulas:
+  icone: 'if(fase == "monitorando", "🟢", if(fase == "implantando", "🟡", "⚪"))'
+  dias_desde_inicio: 'if(inicio, (today() - date(inicio)).days, "")'
+
+properties:
+  formula.icone:
+    displayName: ""
+  cliente:
+    displayName: "Cliente"
+  fase:
+    displayName: "Fase"
+  proxy:
+    displayName: "Proxy"
+  ip_proxy:
+    displayName: "IP proxy"
+  ip_publico:
+    displayName: "IP público"
+  hosts:
+    displayName: "Hosts"
+  contato:
+    displayName: "Contato"
+  formula.dias_desde_inicio:
+    displayName: "Dias"
+
+views:
+  - type: table
+    name: "Implantação"
+    order:
+      - formula.icone
+      - file.name
+      - fase
+      - proxy
+      - ip_proxy
+      - ip_publico
+      - hosts
+      - contato
+      - formula.dias_desde_inicio
+    summaries:
+      hosts: Sum
+
+  - type: cards
+    name: "Por fase"
+    groupBy:
+      property: fase
+      direction: ASC
+    order:
+      - formula.icone
+      - file.name
+      - proxy
+      - hosts

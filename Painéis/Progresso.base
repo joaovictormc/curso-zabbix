@@ -1,0 +1,70 @@
+filters:
+  and:
+    - file.inFolder("Módulos")
+    - 'file.ext == "md"'
+
+formulas:
+  icone: 'if(status == "concluido", "✅", if(status == "em-andamento", "🔄", "⬜"))'
+  tempo: 'if(tempo_estimado, tempo_estimado.toString() + " min", "")'
+  feito_min: 'if(status == "concluido", tempo_estimado, 0)'
+
+properties:
+  formula.icone:
+    displayName: ""
+  modulo:
+    displayName: "#"
+  titulo:
+    displayName: "Módulo"
+  nivel:
+    displayName: "Nível"
+  formula.tempo:
+    displayName: "Tempo"
+  tempo_estimado:
+    displayName: "Min (total)"
+  formula.feito_min:
+    displayName: "Min concluídos"
+  status:
+    displayName: "Status"
+  pre_requisitos:
+    displayName: "Pré-requisitos"
+
+views:
+  - type: table
+    name: "Trilha"
+    sort:
+      - property: modulo
+        direction: ASC
+    order:
+      - formula.icone
+      - modulo
+      - file.name
+      - titulo
+      - nivel
+      - formula.tempo
+      - status
+    summaries:
+      tempo_estimado: Sum
+
+  - type: table
+    name: "Por status"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - formula.icone
+      - modulo
+      - titulo
+      - tempo_estimado
+      - formula.feito_min
+      - pre_requisitos
+    summaries:
+      tempo_estimado: Sum
+      formula.feito_min: Sum
+
+  - type: cards
+    name: "Cartões"
+    order:
+      - formula.icone
+      - titulo
+      - nivel
+      - formula.tempo

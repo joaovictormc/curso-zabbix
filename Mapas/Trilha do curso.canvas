@@ -1,0 +1,324 @@
+{
+	"nodes": [
+		{
+			"id": "leg",
+			"type": "text",
+			"x": 0,
+			"y": -200,
+			"width": 560,
+			"height": 140,
+			"text": "## 🛤️ Trilha do curso\nSetas = pré-requisito. ⭐ Laranja = módulo central.\nCinza tracejado = opcional. Clique no card e role para ler."
+		},
+		{
+			"id": "00-arquitetura",
+			"type": "file",
+			"x": 0,
+			"y": 0,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/00-arquitetura.md",
+			"color": "4"
+		},
+		{
+			"id": "01-linux-base",
+			"type": "file",
+			"x": 460,
+			"y": 0,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/01-linux-base.md",
+			"color": "4"
+		},
+		{
+			"id": "02-zabbix-server-postgresql",
+			"type": "file",
+			"x": 920,
+			"y": 0,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/02-zabbix-server-postgresql.md",
+			"color": "4"
+		},
+		{
+			"id": "03-zabbix-server-mysql",
+			"type": "file",
+			"x": 920,
+			"y": 330,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/03-zabbix-server-mysql.md"
+		},
+		{
+			"id": "04-dns-npm-apache",
+			"type": "file",
+			"x": 1380,
+			"y": 0,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/04-dns-npm-apache.md",
+			"color": "4"
+		},
+		{
+			"id": "05-zabbix-agent2",
+			"type": "file",
+			"x": 1380,
+			"y": 330,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/05-zabbix-agent2.md",
+			"color": "4"
+		},
+		{
+			"id": "11-operacao-manutencao",
+			"type": "file",
+			"x": 1380,
+			"y": 660,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/11-operacao-manutencao.md",
+			"color": "4"
+		},
+		{
+			"id": "06-zabbix-proxy-clientes",
+			"type": "file",
+			"x": 1840,
+			"y": 0,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/06-zabbix-proxy-clientes.md",
+			"color": "6"
+		},
+		{
+			"id": "07-organizacao-multicliente",
+			"type": "file",
+			"x": 2300,
+			"y": 0,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/07-organizacao-multicliente.md",
+			"color": "4"
+		},
+		{
+			"id": "08-monitoramento-pratico",
+			"type": "file",
+			"x": 2760,
+			"y": 0,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/08-monitoramento-pratico.md",
+			"color": "4"
+		},
+		{
+			"id": "09-alertas",
+			"type": "file",
+			"x": 2760,
+			"y": 330,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/09-alertas.md",
+			"color": "4"
+		},
+		{
+			"id": "10-grafana-docker",
+			"type": "file",
+			"x": 2760,
+			"y": 660,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/10-grafana-docker.md",
+			"color": "4"
+		},
+		{
+			"id": "12-agentes-implantacao",
+			"type": "file",
+			"x": 3220,
+			"y": 0,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/12-agentes-implantacao.md",
+			"color": "4"
+		},
+		{
+			"id": "14-cadastro-hosts",
+			"type": "file",
+			"x": 3220,
+			"y": 330,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/14-cadastro-hosts.md",
+			"color": "4"
+		},
+		{
+			"id": "13-snmp",
+			"type": "file",
+			"x": 3220,
+			"y": 660,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/13-snmp.md",
+			"color": "4"
+		},
+		{
+			"id": "15-bancos-de-dados",
+			"type": "file",
+			"x": 3680,
+			"y": 330,
+			"width": 360,
+			"height": 260,
+			"file": "Módulos/15-bancos-de-dados.md",
+			"color": "4"
+		},
+		{
+			"id": "16-base-conhecimento-erros",
+			"type": "file",
+			"file": "Módulos/16-base-conhecimento-erros.md",
+			"x": 3680,
+			"y": 660,
+			"width": 360,
+			"height": 260,
+			"color": "1"
+		}
+	],
+	"edges": [
+		{
+			"id": "t0_0",
+			"fromNode": "00-arquitetura",
+			"fromSide": "right",
+			"toNode": "01-linux-base",
+			"toSide": "left"
+		},
+		{
+			"id": "t1_0",
+			"fromNode": "01-linux-base",
+			"fromSide": "right",
+			"toNode": "02-zabbix-server-postgresql",
+			"toSide": "left"
+		},
+		{
+			"id": "t2_0",
+			"fromNode": "01-linux-base",
+			"fromSide": "right",
+			"toNode": "03-zabbix-server-mysql",
+			"toSide": "left"
+		},
+		{
+			"id": "t3_0",
+			"fromNode": "02-zabbix-server-postgresql",
+			"fromSide": "right",
+			"toNode": "04-dns-npm-apache",
+			"toSide": "left"
+		},
+		{
+			"id": "t4_0",
+			"fromNode": "02-zabbix-server-postgresql",
+			"fromSide": "right",
+			"toNode": "05-zabbix-agent2",
+			"toSide": "left"
+		},
+		{
+			"id": "t5_0",
+			"fromNode": "04-dns-npm-apache",
+			"fromSide": "right",
+			"toNode": "06-zabbix-proxy-clientes",
+			"toSide": "left"
+		},
+		{
+			"id": "t6_0",
+			"fromNode": "06-zabbix-proxy-clientes",
+			"fromSide": "right",
+			"toNode": "07-organizacao-multicliente",
+			"toSide": "left"
+		},
+		{
+			"id": "t7_0",
+			"fromNode": "05-zabbix-agent2",
+			"fromSide": "right",
+			"toNode": "08-monitoramento-pratico",
+			"toSide": "left"
+		},
+		{
+			"id": "t7_1",
+			"fromNode": "07-organizacao-multicliente",
+			"fromSide": "right",
+			"toNode": "08-monitoramento-pratico",
+			"toSide": "left"
+		},
+		{
+			"id": "t8_0",
+			"fromNode": "07-organizacao-multicliente",
+			"fromSide": "right",
+			"toNode": "09-alertas",
+			"toSide": "left"
+		},
+		{
+			"id": "t9_0",
+			"fromNode": "07-organizacao-multicliente",
+			"fromSide": "right",
+			"toNode": "10-grafana-docker",
+			"toSide": "left"
+		},
+		{
+			"id": "t10_0",
+			"fromNode": "02-zabbix-server-postgresql",
+			"fromSide": "right",
+			"toNode": "11-operacao-manutencao",
+			"toSide": "left"
+		},
+		{
+			"id": "n0",
+			"fromNode": "05-zabbix-agent2",
+			"fromSide": "right",
+			"toNode": "12-agentes-implantacao",
+			"toSide": "left"
+		},
+		{
+			"id": "n1",
+			"fromNode": "06-zabbix-proxy-clientes",
+			"fromSide": "right",
+			"toNode": "12-agentes-implantacao",
+			"toSide": "left"
+		},
+		{
+			"id": "n2",
+			"fromNode": "06-zabbix-proxy-clientes",
+			"fromSide": "right",
+			"toNode": "13-snmp",
+			"toSide": "left"
+		},
+		{
+			"id": "n3",
+			"fromNode": "12-agentes-implantacao",
+			"fromSide": "bottom",
+			"toNode": "14-cadastro-hosts",
+			"toSide": "top"
+		},
+		{
+			"id": "n4",
+			"fromNode": "06-zabbix-proxy-clientes",
+			"fromSide": "right",
+			"toNode": "14-cadastro-hosts",
+			"toSide": "left"
+		},
+		{
+			"id": "n15a",
+			"fromNode": "14-cadastro-hosts",
+			"fromSide": "right",
+			"toNode": "15-bancos-de-dados",
+			"toSide": "left"
+		},
+		{
+			"id": "n16a",
+			"fromNode": "06-zabbix-proxy-clientes",
+			"fromSide": "bottom",
+			"toNode": "16-base-conhecimento-erros",
+			"toSide": "top"
+		},
+		{
+			"id": "n16b",
+			"fromNode": "11-operacao-manutencao",
+			"fromSide": "right",
+			"toNode": "16-base-conhecimento-erros",
+			"toSide": "left"
+		}
+	]
+}

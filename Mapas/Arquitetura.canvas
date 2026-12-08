@@ -1,0 +1,254 @@
+{
+ "nodes": [
+  {
+   "id": "gC",
+   "type": "group",
+   "x": -900,
+   "y": -300,
+   "width": 420,
+   "height": 620,
+   "label": "CLIENTE A — LAN 10.20.0.0/24",
+   "color": "4"
+  },
+  {
+   "id": "hosts",
+   "type": "text",
+   "x": -860,
+   "y": -240,
+   "width": 340,
+   "height": 140,
+   "text": "**Hosts do cliente**\nWindows / Linux com Agent 2\n→ [[05-zabbix-agent2]]"
+  },
+  {
+   "id": "snmp",
+   "type": "text",
+   "x": -860,
+   "y": -60,
+   "width": 340,
+   "height": 120,
+   "text": "**Switches, impressoras, nobreaks**\nSNMP 161 / ping\n→ [[08-monitoramento-pratico]]"
+  },
+  {
+   "id": "prx",
+   "type": "text",
+   "x": -860,
+   "y": 120,
+   "width": 340,
+   "height": 160,
+   "text": "**PRX-CLIENTEA**\nzabbix-proxy-sqlite3 · modo ativo\nPSK · buffer híbrido 72h\n→ [[06-zabbix-proxy-clientes]]",
+   "color": "6"
+  },
+  {
+   "id": "gI",
+   "type": "group",
+   "x": -380,
+   "y": -300,
+   "width": 320,
+   "height": 620,
+   "label": "INTERNET",
+   "color": "5"
+  },
+  {
+   "id": "dns",
+   "type": "text",
+   "x": -350,
+   "y": -240,
+   "width": 260,
+   "height": 180,
+   "text": "**HostGator — só DNS**\nA zabbix.empresa.com.br\nA grafana.empresa.com.br\n→ 203.0.113.10\n→ [[04-dns-npm-apache]]"
+  },
+  {
+   "id": "user",
+   "type": "text",
+   "x": -350,
+   "y": 40,
+   "width": 260,
+   "height": 120,
+   "text": "**Navegador**\ntécnicos e clientes\nHTTPS 443"
+  },
+  {
+   "id": "gE",
+   "type": "group",
+   "x": 40,
+   "y": -300,
+   "width": 820,
+   "height": 820,
+   "label": "EMPRESA — ZBX-SRV01 192.168.10.10",
+   "color": "3"
+  },
+  {
+   "id": "nat",
+   "type": "text",
+   "x": 80,
+   "y": -240,
+   "width": 300,
+   "height": 130,
+   "text": "**Firewall / NAT**\n80, 443 → NPM\n10051 → zabbix_server"
+  },
+  {
+   "id": "npm",
+   "type": "text",
+   "x": 80,
+   "y": -60,
+   "width": 300,
+   "height": 150,
+   "text": "**Nginx Proxy Manager** (docker)\nProxy Hosts + Let's Encrypt\npainel :81 só na LAN\n→ [[04-dns-npm-apache]]",
+   "color": "5"
+  },
+  {
+   "id": "srv",
+   "type": "text",
+   "x": 480,
+   "y": -240,
+   "width": 340,
+   "height": 150,
+   "text": "**zabbix_server :10051**\nrecebe dados dos proxies\ntriggers · ações\n→ [[02-zabbix-server-postgresql]]",
+   "color": "1"
+  },
+  {
+   "id": "db",
+   "type": "text",
+   "x": 480,
+   "y": -40,
+   "width": 340,
+   "height": 130,
+   "text": "**PostgreSQL 16 + TimescaleDB**\nhypertables · compressão 7d\n→ [[11-operacao-manutencao]]"
+  },
+  {
+   "id": "apache",
+   "type": "text",
+   "x": 80,
+   "y": 150,
+   "width": 300,
+   "height": 130,
+   "text": "**Apache :8080**\nfrontend Zabbix (PHP 8.3)\npt_BR · America/Sao_Paulo"
+  },
+  {
+   "id": "graf",
+   "type": "text",
+   "x": 480,
+   "y": 150,
+   "width": 340,
+   "height": 130,
+   "text": "**Grafana :3000** (docker)\n1 org + 1 token por cliente\n→ [[10-grafana-docker]]",
+   "color": "2"
+  },
+  {
+   "id": "alert",
+   "type": "text",
+   "x": 480,
+   "y": 330,
+   "width": 340,
+   "height": 130,
+   "text": "**Alertas**\nTelegram · E-mail · escalonamento\n→ [[09-alertas]]",
+   "color": "1"
+  },
+  {
+   "id": "org",
+   "type": "text",
+   "x": 80,
+   "y": 330,
+   "width": 300,
+   "height": 130,
+   "text": "**Organização**\nClientes/CLIENTEA · tags\nautorregistro · permissões\n→ [[07-organizacao-multicliente]]"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "hosts",
+   "fromSide": "bottom",
+   "toNode": "prx",
+   "toSide": "top",
+   "label": "10051 ativo / 10050"
+  },
+  {
+   "id": "e2",
+   "fromNode": "snmp",
+   "fromSide": "bottom",
+   "toNode": "prx",
+   "toSide": "top",
+   "label": "SNMP 161"
+  },
+  {
+   "id": "e3",
+   "fromNode": "prx",
+   "fromSide": "right",
+   "toNode": "nat",
+   "toSide": "left",
+   "label": "TCP 10051 · PSK (só saída)",
+   "color": "6"
+  },
+  {
+   "id": "e4",
+   "fromNode": "user",
+   "fromSide": "right",
+   "toNode": "nat",
+   "toSide": "left",
+   "label": "HTTPS 443"
+  },
+  {
+   "id": "e5",
+   "fromNode": "nat",
+   "fromSide": "right",
+   "toNode": "srv",
+   "toSide": "left",
+   "label": "10051",
+   "color": "1"
+  },
+  {
+   "id": "e6",
+   "fromNode": "nat",
+   "fromSide": "bottom",
+   "toNode": "npm",
+   "toSide": "top",
+   "label": "80/443"
+  },
+  {
+   "id": "e7",
+   "fromNode": "npm",
+   "fromSide": "bottom",
+   "toNode": "apache",
+   "toSide": "top",
+   "label": "zabbix.* → :8080"
+  },
+  {
+   "id": "e8",
+   "fromNode": "npm",
+   "fromSide": "right",
+   "toNode": "graf",
+   "toSide": "left",
+   "label": "grafana.* → grafana:3000"
+  },
+  {
+   "id": "e9",
+   "fromNode": "srv",
+   "fromSide": "bottom",
+   "toNode": "db",
+   "toSide": "top"
+  },
+  {
+   "id": "e10",
+   "fromNode": "apache",
+   "fromSide": "right",
+   "toNode": "db",
+   "toSide": "left",
+   "label": "SQL"
+  },
+  {
+   "id": "e11",
+   "fromNode": "graf",
+   "fromSide": "left",
+   "toNode": "apache",
+   "toSide": "right",
+   "label": "API token → api_jsonrpc.php"
+  },
+  {
+   "id": "e12",
+   "fromNode": "srv",
+   "fromSide": "right",
+   "toNode": "alert",
+   "toSide": "right"
+  }
+ ]
+}

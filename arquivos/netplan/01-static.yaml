@@ -1,0 +1,14 @@
+# /etc/netplan/01-static.yaml  —  chmod 600; aplicar com: sudo netplan try
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens18:                      # troque pelo nome da interface (ip -br a)
+      dhcp4: false
+      addresses:
+        - 192.168.10.10/24
+      routes:
+        - to: default
+          via: 192.168.10.1
+      nameservers:
+        addresses: [192.168.10.1, 1.1.1.1]

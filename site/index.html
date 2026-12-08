@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curso Zabbix 7.0 LTS</title>
+<meta name="description" content="Curso prático de Zabbix 7.0 LTS para consultoria multi-cliente: server central, proxy em cada cliente, NPM e Grafana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menu-btn" aria-controls="side" aria-expanded="false">Módulos</button>
+  <a class="brand" href="#inicio"><b>Zabbix 7.0</b><span>CURSO · MULTI-CLIENTE</span></a>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar: PSK, timescaledb, NPM, autorregistro…" autocomplete="off" aria-label="Buscar no curso">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Alternar tema claro/escuro">◐</button>
+  <div class="overall" title="Progresso geral"><span id="overall-txt">0%</span><div class="bar"><i id="overall-bar"></i></div></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Módulos do curso">
+    <nav><a class="navlink" href="#inicio" data-route="inicio"><span class="n">⌂</span><span>Início</span><span></span></a></nav>
+    <h2>Módulos</h2>
+    <nav id="mod-nav"></nav>
+    <h2>Referência</h2>
+    <nav><a class="navlink" href="#glossario" data-route="glossario"><span class="n">Aa</span><span>Glossário</span><span></span></a></nav>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<template id="arch-tpl">
+<div class="code diagram arch"><div class="code-bar"><span>Arquitetura final</span></div><pre><code> CLIENTE A (LAN)                    INTERNET              SUA EMPRESA
+┌────────────────────────┐                          ┌───────────────────────────────────┐
+│ PRX-CLIENTEA           │                          │ Firewall/NAT                      │
+│  zabbix-proxy-sqlite3  │── TCP 10051 · PSK ──────▶│  10051 ───────────────┐           │
+│  modo ATIVO, buffer    │   (só saída)             │  80/443 ──┐           │           │
+│        ▲               │                          │           ▼           ▼           │
+│        │ 10050/10051   │  HostGator = só DNS      │   NPM (docker)   zabbix_server    │
+│  Agents Win/Linux,SNMP │  zabbix.&lt;dominio&gt;  ─A──▶ │   80/443         :10051           │
+└────────────────────────┘  grafana.&lt;dominio&gt; ─A──▶ │     │      │          │           │
+ CLIENTE B, C … idem                                │     ▼      ▼          ▼           │
+                                                    │  Apache  grafana   PostgreSQL 16  │
+                                                    │  :8080   :3000     + TimescaleDB  │
+                                                    └───────────────────────────────────┘</code></pre></div>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/nginx.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/apache.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

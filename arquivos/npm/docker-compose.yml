@@ -1,0 +1,20 @@
+# Referência do Nginx Proxy Manager — compare com o seu compose atual.
+# Pré-requisito: docker network create proxy
+services:
+  npm:
+    image: jc21/nginx-proxy-manager:latest   # após validar, fixe a versão
+    container_name: npm
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "192.168.10.10:81:81"     # painel admin SOMENTE na LAN
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
